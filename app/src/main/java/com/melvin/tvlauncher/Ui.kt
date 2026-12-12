@@ -131,10 +131,10 @@ private fun HomeScreen(state: LauncherState) {
     AutoFocus(firstFocus, state.homeSignal, state.loaded, favs.isEmpty())
 
     Column(
-        Modifier.fillMaxSize().padding(horizontal = 56.dp, vertical = 40.dp).testTag("home")
+        Modifier.fillMaxSize().padding(horizontal = 44.dp, vertical = 40.dp).testTag("home")
     ) {
         Row(verticalAlignment = Alignment.Top) {
-            Column(Modifier.weight(1f)) {
+            Column(Modifier.weight(1f).padding(start = 12.dp)) {
                 Clock()
                 Spacer(Modifier.height(6.dp))
                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -159,8 +159,8 @@ private fun HomeScreen(state: LauncherState) {
         SectionLabel("Favorites")
         LazyRow(
             horizontalArrangement = Arrangement.spacedBy(20.dp),
-            contentPadding = PaddingValues(vertical = 12.dp, horizontal = 8.dp),
-            modifier = Modifier.testTag("favorites_row"),
+            contentPadding = PaddingValues(vertical = 14.dp, horizontal = 20.dp),
+            modifier = Modifier.padding(start = 0.dp).testTag("favorites_row"),
         ) {
             itemsIndexed(favs, key = { _, a -> a.pkg }) { i, app ->
                 AppTile(
@@ -181,7 +181,7 @@ private fun HomeScreen(state: LauncherState) {
         if (state.loaded && favs.isEmpty()) {
             Text(
                 "Open All apps and hold OK on an app to add it here.",
-                color = Muted, fontSize = 16.sp, modifier = Modifier.padding(start = 8.dp),
+                color = Muted, fontSize = 16.sp, modifier = Modifier.padding(start = 20.dp),
             )
         }
 
@@ -190,7 +190,7 @@ private fun HomeScreen(state: LauncherState) {
             SectionLabel("Inputs")
             Row(
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
-                modifier = Modifier.padding(start = 8.dp, top = 8.dp).testTag("inputs_row"),
+                modifier = Modifier.padding(start = 20.dp, top = 8.dp).testTag("inputs_row"),
             ) {
                 state.inputs.forEach { input -> Chip(input.label) { state.openInput(input) } }
             }
@@ -235,7 +235,7 @@ private fun DateText() {
 private fun SectionLabel(text: String) {
     Text(
         text, color = Muted, fontSize = 15.sp, fontWeight = FontWeight.Medium,
-        modifier = Modifier.padding(start = 8.dp),
+        modifier = Modifier.padding(start = 20.dp),
     )
 }
 
@@ -403,7 +403,7 @@ private fun AllAppsScreen(state: LauncherState) {
             columns = GridCells.Fixed(5),
             horizontalArrangement = Arrangement.spacedBy(22.dp),
             verticalArrangement = Arrangement.spacedBy(4.dp),
-            contentPadding = PaddingValues(12.dp),
+            contentPadding = PaddingValues(horizontal = 18.dp, vertical = 14.dp),
             modifier = Modifier.fillMaxSize().testTag("apps_grid"),
         ) {
             gridItemsIndexed(apps, key = { _, a -> a.pkg }) { i, app ->
