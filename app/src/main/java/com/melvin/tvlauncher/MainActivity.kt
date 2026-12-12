@@ -93,7 +93,7 @@ class LauncherState(private val context: Context) {
         scope.launch {
             val list = withContext(Dispatchers.IO) { AppRepository.load(context) }
             apps = list
-            if (!prefs.hasFavorites) setFavorites(Logic.seedFavorites(list.map { it.pkg }))
+            if (!prefs.hasFavorites) saveFavorites(Logic.seedFavorites(list.map { it.pkg }))
             loaded = true
             inputs = withContext(Dispatchers.IO) { Inputs.list(context) }
             if (System.currentTimeMillis() - lastWeather > 30 * 60 * 1000L) refreshWeather()
@@ -130,24 +130,24 @@ class LauncherState(private val context: Context) {
         refreshWeather()
     }
 
-    fun setShowInputs(value: Boolean) {
+    fun updateShowInputs(value: Boolean) {
         prefs.showInputs = value
         showInputs = value
     }
 
-    private fun setFavorites(list: List<String>) {
+    private fun saveFavorites(list: List<String>) {
         favorites = list
         prefs.favorites = list
     }
 
-    fun toggleFavorite(pkg: String) = setFavorites(Logic.toggle(favorites, pkg))
-    fun moveFavorite(pkg: String, delta: Int) = setFavorites(Logic.move(favorites, pkg, delta))
+    fun toggleFavorite(pkg: String) = saveFavorites(Logic.toggle(favorites, pkg))
+    fun moveFavorite(pkg: String, delta: Int) = saveFavorites(Logic.move(favorites, pkg, delta))
 
     fun toggleHidden(pkg: String) {
         val list = Logic.toggle(hidden, pkg)
         hidden = list
         prefs.hidden = list
-        if (pkg in list && pkg in favorites) setFavorites(favorites - pkg)
+        if (pkg in list && pkg in favorites) saveFavorites(favorites - pkg)
     }
 
     fun launch(app: AppEntry) = AppRepository.launch(context, app)

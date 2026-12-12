@@ -540,7 +540,7 @@ private fun SettingsScreen(state: LauncherState) {
             item {
                 SettingRow(
                     "Show inputs row", if (state.showInputs) "On" else "Off", tag = "set_inputs",
-                ) { state.setShowInputs(!state.showInputs) }
+                ) { state.updateShowInputs(!state.showInputs) }
             }
             item {
                 SettingRow("Hidden apps", state.hiddenApps.size.toString(), enabled = false, tag = "set_hidden_header") {}
