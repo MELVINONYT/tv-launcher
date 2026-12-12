@@ -29,7 +29,7 @@ class LauncherUiTest {
     val rule = createAndroidComposeRule<MainActivity>()
 
     private val anyApp = SemanticsMatcher("is an app tile") {
-        it.config.getOrNull(SemanticsProperties.TestTag)?.startsWith("app_") == true
+        it.config.getOrElseNullable(SemanticsProperties.TestTag) { null }?.startsWith("app_") == true
     }
 
     private fun waitFor(matcher: SemanticsMatcher, ms: Long = 10_000) =
