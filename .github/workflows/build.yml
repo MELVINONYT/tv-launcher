@@ -75,9 +75,7 @@ jobs:
           profile: tv_1080p
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
-          script: |
-            gradle connectedDebugAndroidTest --no-daemon
-            bash ci/emulator-check.sh
+          script: gradle connectedDebugAndroidTest --no-daemon; T=$?; bash ci/emulator-check.sh; C=$?; echo "ui-tests=$T device-check=$C"; [ $T -eq 0 ] && [ $C -eq 0 ]
       - uses: actions/upload-artifact@v4
         if: always()
         with:
