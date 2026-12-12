@@ -83,6 +83,16 @@ jobs:
           path: |
             shots/
             app/build/reports/androidTests/
+      - name: Save screenshots to the ci-screenshots branch
+        if: always() && github.event_name != 'pull_request'
+        run: |
+          [ -d shots ] || exit 0
+          cd shots
+          git init -q -b ci-screenshots
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A && git commit -qm "Screenshots from build ${{ github.run_number }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" ci-screenshots
 
   release:
     name: Publish download
