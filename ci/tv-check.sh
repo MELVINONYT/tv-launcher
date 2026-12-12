@@ -20,10 +20,9 @@ tools/venv/bin/python -I tools/tv.py 'getprop ro.build.version.sdk' | tee shots/
 note "Debloat round trip: tools/disable.sh then tools/restore.sh on a harmless package"
 PKG=com.google.android.tvrecommendations
 if adb shell pm path "$PKG" | grep -q package:; then
-  printf '# CI test list\n%s\n' "$PKG" > /tmp/ci-list.txt
-  tools/disable.sh /tmp/ci-list.txt 2>&1 | tail -5
+  tools/disable.sh ci/test-list.txt 2>&1 | tail -5
   adb shell pm list packages -d | grep -q "$PKG" && echo "disabled ok" || { echo "FAIL: disable.sh did not disable $PKG"; fail=1; }
-  tools/restore.sh /tmp/ci-list.txt 2>&1 | tail -5
+  tools/restore.sh ci/test-list.txt 2>&1 | tail -5
   adb shell pm list packages -e | grep -q "$PKG" && echo "restored ok" || { echo "FAIL: restore.sh did not bring $PKG back"; fail=1; }
 else
   echo "($PKG not on this image; skipped)"

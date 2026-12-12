@@ -40,7 +40,7 @@ tools\venv\Scripts\python.exe -I tools\tv.py "getprop ro.product.device"
    (Settings > Network & Internet > your Wi-Fi > Status).
 2. **On the PC:** install [Python](https://www.python.org/downloads/) (tick "Add python.exe to PATH").
 3. Download this repository: green **Code** button > **Download ZIP**, and unzip it.
-4. Download `cleanyourtv-launcher.apk` from the [latest release](../../releases/latest). It is built from this
+4. Download `cleanyourtv-launcher.apk` from the [latest release](https://github.com/MELVINONYT/tv-launcher/releases/latest). It is built from this
    repository's `launcher/` folder by GitHub and tested on a virtual Android TV 11 before it is published.
    Save it as `launcher\app\build\outputs\apk\release\app-release.apk` inside the unzipped folder
    (create the folders).
@@ -75,7 +75,7 @@ tools\venv\Scripts\python.exe -I tools\tv.py "getprop ro.product.device"
 ## Undo
 
 ```
-tools\restore.ps1 -TvHost <tv ip> examples\hisense-smarttv-4k-ffm-android11\debloat.txt com.google.android.apps.tv.launcherx
+tools\restore.ps1 -TvHost <tv ip> examples\hisense-smarttv-4k-ffm-android11\debloat.txt -Stock com.google.android.apps.tv.launcherx
 ```
 
 That turns every disabled package and the Google TV home back on. See [docs/restore.md](docs/restore.md).

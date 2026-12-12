@@ -1,0 +1,2 @@
+# Used only by ci/tv-check.sh on the virtual TV: one harmless package for a disable/restore round trip.
+com.google.android.tvrecommendations
