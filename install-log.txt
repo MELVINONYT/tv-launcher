@@ -1,0 +1,4 @@
+127.0.0.1:5555 took the connection, but ADB did not finish the handshake (TcpTimeoutException: Reading from 127.0.0.1:5555 timed out (120 seconds)).
+If the TV shows "Allow USB debugging?", accept it and run this again; otherwise check that TV_HOST is the TV's address. See docs/TROUBLESHOOTING.md#connecting.
+ERROR: could not ask the TV which launcher owns Home. Check TV_HOST and the debugging prompt on the TV,
+or pass STOCK_LAUNCHER=<package> yourself.

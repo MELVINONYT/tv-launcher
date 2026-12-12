@@ -1,0 +1,1 @@
+    mResumedActivity: ActivityRecord{e46d872 u0 com.google.android.tvlauncher/.MainActivity t3}
